@@ -1,0 +1,22 @@
+---
+- name: Display KPRIT College Departments
+  hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Display college name
+      ansible.builtin.debug:
+        msg: "Welcome to KPRIT College"
+
+    - name: Display departments
+      ansible.builtin.debug:
+        msg: "{{ item }}"
+      loop:
+        - Computer Science and Engineering (CSE)
+        - Computer Science and Engineering (AI & ML)
+        - Computer Science and Engineering (Data Science)
+        - Electronics and Communication Engineering (ECE)
+        - Electrical and Electronics Engineering (EEE)
+        - Civil Engineering
+        - Mechanical Engineering
+        - Humanities and Sciences
