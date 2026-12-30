@@ -14,12 +14,12 @@
       name: httpd
       state: started
       enabled: yes
-      - name: Copy docker image
-        ansible.builtin.copy:
-           src: docker.png
-           dest: /var/www/html/docker.png
-      
 
+  - name: Copy docker image
+    ansible.builtin.copy:
+       src: docker.png
+       dest: /var/www/html/docker.png
+      
   - name: create index.html file
     ansible.builtin.copy:
       dest: /var/www/html/index.html
