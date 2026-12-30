@@ -1,34 +1,43 @@
 ---
-- name: My College Website
+- name: PB on project
   hosts: all
   become: yes
 
   tasks:
-    - name: Install Apache
-      ansible.builtin.yum:
-        name: httpd
-        state: present
+  - name: Install apache web server
+    ansible.builtin.yum:
+      name: httpd
+      state: present
 
-    - name: Start Apache
-      ansible.builtin.service:
-        name: httpd
-        state: started
-        enabled: yes
+  - name: Start apache web server
+    ansible.builtin.service:
+      name: httpd
+      state: started
+      enabled: yes
+      
 
-    - name: Create website
-      ansible.builtin.copy:
-        dest: /var/www/html/index.html
-        content: |
-          <html>
-          <body>
-          <h1>Navyasree Rasula</h1>
-          <h2>Designed by Navya</h2>
-          <ul>
-            <li>Computer Science</li>
-            <li>Electronics</li>
-            <li>Electricals</li>
-            <li>Mechanical</li>
-            <li>Civil</li>
-          </ul>
-          </body>
-          </html>
+  - name: create index.html file
+    ansible.builtin.copy:
+      dest: /var/www/html/index.html
+      content:
+        <html>
+        <head>
+          <title>My College Project</title>
+        </head>
+        
+        <body>
+
+        <h1>My College Name is KPRIT</h1>
+        <h2>Designed by Navya sree</h2>
+
+        <ul>
+          <li>Computer Science</li>
+          <li>Electronics</li>
+          <li>Electricals</li>
+          <li>Mechanical</li>
+          <li>Civil</li>
+        </ui>
+        
+        <h3><a href="https://github.com/navyaa157/ansible-codes-kprit/blob/main/docker%20architecture.webp">Click here to see docker architecture</a></h3>
+        </body>
+        </html>
